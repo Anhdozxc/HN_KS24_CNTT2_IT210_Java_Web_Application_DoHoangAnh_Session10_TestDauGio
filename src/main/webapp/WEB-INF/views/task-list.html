@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sach cong viec</title>
+</head>
+<body>
+<h2> Danh sach cong viec</h2>
+<a href="tasks/add">Them moi</a>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Deadline</th>
+        <th>Priority</th>
+    </tr>
+    <tr th:each="t : ${tasks}">
+        <td th:text="${t.id}"></td>
+        <td th:text="${t.title}"></td>
+        <td th:text="${t.deadline}"></td>
+        <td th:text="${t.priority}"></td>
+    </tr>
+</table>
+</body>
+</html>

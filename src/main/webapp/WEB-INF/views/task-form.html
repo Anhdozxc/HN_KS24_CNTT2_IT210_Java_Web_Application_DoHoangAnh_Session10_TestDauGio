@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Them cong viec</title>
+</head>
+<body>
+<h2> Them cong viec</h2>
+<form th:action="@{/tasks/add}" th:object="${taskItem}" method="post">
+    ID: <input type="text" th:field="*{id}"/> <br><br>
+    Title: <input type="text" th:field="*{title}"/>
+    <div style="color: red" th:errors="*{title}"></div>
+
+    <br>
+
+    Deadline: <input type="date" th:field="*{deadline}"/>
+    <div style="color: red" th:errors="*{deadline}"></div>
+
+    <br>
+
+    Priority:
+    <select th:field="*{priority}">
+        <option value="---Chon---"></option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+    </select>
+    <div style="color: red" th:errors="*{priority}"></div>
+
+    <br><br>
+
+    <button type="submit">Submit</button>
+</form>
+</body>
+</html>
